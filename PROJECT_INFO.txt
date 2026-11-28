@@ -1,0 +1,124 @@
+================================================================================
+SHATHIDAR AI - CYBERPUNK HUD ASSISTANT & NEURAL WORKSPACE
+PROJECT SPECIFICATION & ARCHITECTURE OVERVIEW
+================================================================================
+
+1. GENERAL PROJECT INFORMATION
+--------------------------------------------------------------------------------
+Project Name        : SHATHIDAR AI (Jarvis HUD Assistant)
+Package Identifier  : com.jarvis.hud (jarvis-hud)
+Version             : 1.0.0
+Author / Developer  : Darsh Bhalodi (Software Engineer, India)
+Contact             : darshbhalodi9@gmail.com | WhatsApp: +91 7096080230
+Application Types   : - Modern Web Application (Vite + React)
+                      - Native Desktop App : Tauri v2 (Rust runtime, Windows Job Object process control)
+                      (Neon Cyan #00f7ff, Ultraviolet #8a2be2, Hot Pink #ff007f,
+                       CRT Scanlines, Hex degree rings, Glassmorphic Panels)
+
+
+2. HIGH-LEVEL ARCHITECTURE
+--------------------------------------------------------------------------------
+The project is built as a modular client-side single-page application with
+Web and Windows Tauri v2 Desktop deployment targets:
+                                  |
+                                  v
+                       [SHATHIDAR Neural Core]
+              (Gemini 2.5 Flash + Groq Cloud Fallback)
+                                  |
+            +---------------------+---------------------+
+            |                     |                     |
+            v                     v                     v
+     [Voice HUD Home]      [Neural Chat]        [Code Fixer Engine]
+     (Terminal + Jobs)   (Stream + MiniChat)    (JSON Schema + Diff)
+            |                     |                     |
+            +---------------------+---------------------+
+                                  |
+                                  v
+                     [Audio Synthesis Engine]
+                 (Web Speech TTS + Hologram Sync)
+
+
+3. CORE TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+* Frontend Framework     : React 19 (v19.2.8) & React DOM (v19.2.8)
+* Language & Compiler    : TypeScript 6.0 (v6.0.2)
+* Build Tool & Bundler   : Vite 8 (v8.2.0) with @vitejs/plugin-react (v6.0.4)
+* CSS & Design Engine    : Tailwind CSS v4 (v4.3.3) with @tailwindcss/vite
+* UI Animation           : Framer Motion (v13.1.0)
+* Markdown & Diff        : react-markdown, remark-gfm, prism-react-renderer, diff
+* Iconography            : Lucide React (v1.32.0)
+* Code Linter            : Oxlint (v1.75.0) - High performance Rust-based linter
+* Native Desktop App     : Tauri v2 (Rust runtime, Windows Job Object process control)
+* AI Inference Provider  : Google Gemini 2.5 Flash (primary) + Groq Cloud (fallback)
+  - Primary LLM Model    : gemini-2.5-flash (REST generateContent & streamGenerateContent)
+  - Speech-To-Text (STT) : OpenAI Whisper Large v3 Turbo (primary on Tauri desktop)
+
+
+4. DETAILED FEATURE BREAKDOWN
+--------------------------------------------------------------------------------
+
+A. VOICE HUD, COMMAND ROUTER & DESKTOP JOB CONTROL (HomePage.tsx)
+   - Dual-Engine Speech Recognition:
+     1. Tauri Desktop (WebView2): MediaRecorder + Groq Whisper STT as primary engine.
+     2. Web Browser: Web Speech API live streaming with Whisper fallback.
+   - Voice Command Router:
+     Open YouTube, WhatsApp Web, Telegram Web, Google, ChatGPT, File Explorer,
+     Time, Date, Music Search, System Status.
+   - Windows Job Object Control (src-tauri/src/jobs.rs):
+     close_launched_processes, and configurable JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+     (default OFF).
+
+B. NEURAL CODE FIXER & DIAGNOSTIC ENGINE (CodeFixerPage.tsx)
+   - Gemini 2.5 Flash structured JSON diagnostics (responseMimeType + responseSchema)
+     with 1 automatic JSON retry and Groq fallback.
+   - Issue cards with line numbers & severity badges (critical/warning/info),
+     syntax-highlighted fixed code, Side-by-Side & Inline diff views, Copy/Apply/
+     Speak/Download actions, and preset bug templates.
+
+C. NEURAL CHAT & FLOATING MINI CHATBOT (ChatPage.tsx & MiniChatWidget.tsx)
+   - Token-by-token Gemini streaming with Stop button, last ~20 turns context,
+     Markdown/GFM/syntax-highlighted code blocks, localStorage persistence, and
+     a synced keyboard-accessible floating Mini Chat widget.
+
+
+5. PROJECT DIRECTORY STRUCTURE
+--------------------------------------------------------------------------------
+shathidar/3/
+│
+├── .env.example                  # Environment variable template (VITE_GEMINI_API_KEY)
+├── .gitignore                    # Git exclusion rules
+├── .oxlintrc.json                # Oxlint linter configuration
+├── index.html                    # Root HTML file with Orbitron & Rajdhani fonts
+├── package.json                  # NPM dependencies and execution scripts
+├── tsconfig.json / tsconfig.*.json
+├── vite.config.ts                # Vite configuration with React & Tailwind plugins
+├── src-tauri/                    # Tauri v2 Rust desktop backend
+│   ├── Cargo.toml                # Rust dependencies (tauri, plugin-opener, windows)
+│   ├── tauri.conf.json           # App window, bundle & CSP configuration
+│   ├── icons/                    # Generated desktop app icons
+│       ├── lib.rs                # Tauri commands & plugin setup
+│       └── jobs.rs               # Windows Job Object process manager
+│
+└── src/
+    ├── hooks/                    # useChat, useVoiceInput
+    ├── components/               # Pages, MarkdownRenderer, MiniChatWidget
+    └── services/                 # geminiService.ts, groqService.ts, speechService.ts
+
+6. BUILD & RUN INSTRUCTIONS
+--------------------------------------------------------------------------------
+
+A. Web Development Mode:
+   npm run dev
+
+B. Production Build & Linting:
+   npm run lint
+   npm run build
+   npm run preview
+
+C. Native Desktop Windows App (Tauri v2):
+   npm run tauri:dev              # Runs Vite dev server + launches Tauri v2 desktop app
+   npx tauri build --no-bundle   # Builds standalone release shathidar-ai.exe
+   npm run tauri:build           # Builds native Windows MSI / NSIS installers
+================================================================================
+END OF SPECIFICATION - SHATHIDAR AI
+================================================================================
