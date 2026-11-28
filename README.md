@@ -21,6 +21,13 @@ SHATHIDAR AI is a cyberpunk HUD neural assistant built with React 19, TypeScript
 - **Visual Studio C++ Build Tools** (MSVC v143 + Windows 10/11 SDK)
 - **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 11)
 
+
+## Screenshots
+
+![Screenshot 1](Screenshot%202026-11-28%20112542.png)
+![Screenshot 2](Screenshot%202026-11-28%20112554.png)
+![Screenshot 3](Screenshot%202026-11-28%20112603.png)
+
 ## Commands
 
 ```bash
